@@ -38,10 +38,10 @@ export default function BlogSection() {
                     {post.readingTime} min read
                   </span>
                 </div>
-                <h3 className="text-base font-semibold mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                <h3 className="text-lg font-semibold mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                   {post.title}
                 </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
+                <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-3">
                   {post.description}
                 </p>
                 <div className="flex flex-wrap gap-1.5">

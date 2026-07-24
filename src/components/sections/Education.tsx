@@ -68,7 +68,7 @@ export default function Education() {
               <p className="text-blue-600 dark:text-blue-400 text-sm font-medium mb-2">
                 {edu.institution}
               </p>
-              <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">
+              <p className="text-gray-600 dark:text-gray-400 text-base mb-2">
                 {edu.description}
               </p>
               {edu.gpa && (

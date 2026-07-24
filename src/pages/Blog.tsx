@@ -20,7 +20,7 @@ export default function Blog() {
           <h1 className="text-4xl font-bold mb-4">
             <span className="gradient-text">Blog</span>
           </h1>
-          <p className="text-gray-600 dark:text-gray-400">
+          <p className="text-lg text-gray-600 dark:text-gray-400">
             Thoughts, tutorials, and insights on web development.
           </p>
         </motion.div>
@@ -45,7 +45,7 @@ export default function Blog() {
                 <h2 className="text-xl font-semibold mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                   {post.title}
                 </h2>
-                <p className="text-gray-600 dark:text-gray-400 mb-3">
+                <p className="text-base text-gray-600 dark:text-gray-400 mb-3">
                   {post.description}
                 </p>
                 <div className="flex flex-wrap gap-2">

@@ -165,7 +165,7 @@ export default function Projects() {
                   <div className="p-5">
                     <div className="flex items-start gap-3 mb-4">
                       <span className={`w-2 h-2 rounded-full ${dot} mt-1.5 flex-shrink-0`} />
-                      <h3 className="text-base font-bold text-gray-900 dark:text-white leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                      <h3 className="text-lg font-bold text-gray-900 dark:text-white leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
                         {project.title}
                       </h3>
                     </div>
@@ -173,26 +173,26 @@ export default function Projects() {
                     <div className="space-y-3">
                       <motion.div custom={0} variants={lineVariants} className="flex items-start gap-2.5">
                         <span className="text-sm flex-shrink-0 mt-0.5">🎯</span>
-                        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                          <span className="text-gray-500 font-medium">Goal: </span>
-                          {project.goal}
-                        </p>
-                      </motion.div>
+                        <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                           <span className="text-gray-500 font-medium">Goal: </span>
+                           {project.goal}
+                         </p>
+                       </motion.div>
 
-                      <motion.div custom={1} variants={lineVariants} className="flex items-start gap-2.5">
-                        <span className="text-sm flex-shrink-0 mt-0.5">🛠️</span>
-                        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                          <span className="text-gray-500 font-medium">What I did: </span>
-                          {project.work}
-                        </p>
-                      </motion.div>
+                       <motion.div custom={1} variants={lineVariants} className="flex items-start gap-2.5">
+                         <span className="text-sm flex-shrink-0 mt-0.5">🛠️</span>
+                         <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                           <span className="text-gray-500 font-medium">What I did: </span>
+                           {project.work}
+                         </p>
+                       </motion.div>
 
-                      <motion.div custom={2} variants={lineVariants} className="flex items-start gap-2.5">
-                        <span className="text-sm flex-shrink-0 mt-0.5">✅</span>
-                        <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                          <span className="text-gray-500 font-medium">Outcome: </span>
-                          {project.outcome}
-                        </p>
+                       <motion.div custom={2} variants={lineVariants} className="flex items-start gap-2.5">
+                         <span className="text-sm flex-shrink-0 mt-0.5">✅</span>
+                         <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                           <span className="text-gray-500 font-medium">Outcome: </span>
+                           {project.outcome}
+                         </p>
                       </motion.div>
                     </div>
 
@@ -203,7 +203,7 @@ export default function Projects() {
                           custom={tIdx}
                           variants={tagVariants}
                           whileHover={{ scale: 1.08, y: -1 }}
-                          className="px-2 py-0.5 text-[11px] sm:text-xs font-medium rounded-md bg-blue-500/10 text-blue-500 dark:text-blue-400 border border-blue-500/20 cursor-default select-none"
+                           className="px-2.5 py-1 text-xs sm:text-sm font-medium rounded-md bg-blue-500/10 text-blue-500 dark:text-blue-400 border border-blue-500/20 cursor-default select-none"
                         >
                           {tech}
                         </motion.span>

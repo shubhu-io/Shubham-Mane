@@ -56,7 +56,7 @@ export default function Experience() {
                       {exp.period}
                     </span>
                   </div>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm mb-3">
+                  <p className="text-gray-600 dark:text-gray-400 text-base mb-3">
                     {exp.description}
                   </p>
                   <div className="flex flex-wrap gap-2">
