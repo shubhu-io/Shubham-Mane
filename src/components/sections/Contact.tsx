@@ -184,7 +184,7 @@ export default function Contact() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-50px' }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3"
         >
           {socialEntries.map((entry) => {
             const SvgIcon = entry.icon || iconPaths[entry.key]
@@ -231,7 +231,7 @@ export default function Contact() {
                   </span>
 
                   {entry.subtitle && (
-                    <span className="text-[11px] text-gray-400 dark:text-gray-500 text-center leading-tight max-w-[120px]">
+                    <span className="text-[11px] sm:text-xs text-gray-400 dark:text-gray-500 text-center leading-tight max-w-[140px]">
                       {entry.subtitle}
                     </span>
                   )}

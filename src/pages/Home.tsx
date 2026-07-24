@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import Hero from '../components/sections/Hero'
 import About from '../components/sections/About'
 import Skills from '../components/sections/Skills'
+import Projects from '../components/sections/Projects'
 import Experience from '../components/sections/Experience'
 import Education from '../components/sections/Education'
 import GitHubDashboard from '../components/sections/GitHubDashboard'
@@ -20,6 +21,7 @@ export default function Home() {
       <Hero />
       <About />
       <Skills />
+      <Projects />
       <Experience />
       <Education />
       <GitHubDashboard />

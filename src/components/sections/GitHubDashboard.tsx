@@ -107,7 +107,7 @@ export default function GitHubDashboard() {
           </motion.div>
         ) : null}
 
-        <div className="grid lg:grid-cols-2 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
           <div className="card-glow p-4">
             <h3 className="text-sm font-semibold mb-3">GitHub Stats</h3>
             <img
@@ -256,13 +256,19 @@ export default function GitHubDashboard() {
             <h3 className="text-lg font-semibold mb-4">Organizations</h3>
             <div className="flex gap-3">
               {orgs.map((org) => (
-                <img
+                <a
                   key={org.login}
-                  src={org.avatar_url}
-                  alt={org.login}
-                  className="w-10 h-10 rounded-lg"
-                  title={org.login}
-                />
+                  href={`https://github.com/${org.login}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src={org.avatar_url}
+                    alt={org.login}
+                    className="w-10 h-10 rounded-lg hover:ring-2 ring-blue-500 transition-all"
+                    title={org.login}
+                  />
+                </a>
               ))}
             </div>
           </motion.div>

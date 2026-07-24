@@ -12,7 +12,7 @@ export default function Resume() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="max-w-4xl mx-auto px-4 py-12"
+      className="max-w-4xl mx-auto px-4 sm:px-6 py-12"
     >
       <div className="card-glow p-8 md:p-12">
         {/* Header */}

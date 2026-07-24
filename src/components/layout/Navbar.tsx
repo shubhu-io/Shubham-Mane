@@ -6,11 +6,6 @@ import CommandPalette from '../ui/CommandPalette'
 import { cn } from '../../utils/cn'
 import { siteConfig } from '../../config/site'
 
-const navLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Blog', href: '/blog' },
-]
-
 const sectionLinks = [
   { label: 'About', href: '/#about' },
   { label: 'Skills', href: '/#skills' },
@@ -51,7 +46,7 @@ export default function Navbar() {
         </Link>
 
         <div className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) => (
+          {siteConfig.nav.map((link) => (
             <Link
               key={link.href}
               to={link.href}
@@ -157,18 +152,18 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="glass border-t border-gray-200 dark:border-[#30363d] md:hidden overflow-hidden"
+            initial={{ opacity: 0, maxHeight: 0 }}
+            animate={{ opacity: 1, maxHeight: '500px' }}
+            exit={{ opacity: 0, maxHeight: 0 }}
+            className="glass border-t border-gray-200 dark:border-[#30363d] md:hidden overflow-hidden scrollbar-hide"
           >
             <div className="px-4 py-3 space-y-1">
-              {navLinks.map((link) => (
+{siteConfig.nav.map((link) => (
                 <Link
                   key={link.href}
                   to={link.href}
                   className={cn(
-                    'block px-3 py-2 text-sm rounded-lg transition-colors',
+                    'block px-3 py-3 text-sm rounded-lg transition-colors',
                     location.pathname === link.href
                       ? 'text-blue-600 dark:text-blue-400 bg-blue-500/10'
                       : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#21262d]',
@@ -182,7 +177,7 @@ export default function Navbar() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="block px-3 py-2 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#21262d] rounded-lg transition-colors"
+                  className="block px-3 py-3 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#21262d] rounded-lg transition-colors"
                 >
                   {link.label}
                 </a>

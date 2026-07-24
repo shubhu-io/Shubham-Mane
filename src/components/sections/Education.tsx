@@ -43,7 +43,7 @@ export default function Education() {
           <p className="section-subtitle">My academic background</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {educationList.map((edu, idx) => (
             <motion.div
               key={edu.id}

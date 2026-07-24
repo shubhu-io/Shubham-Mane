@@ -404,19 +404,19 @@ export default function Skills() {
                   />
 
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-white/5">
+                    <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-gray-200 dark:border-white/5">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className={`w-10 h-10 rounded-lg ${t.bg} border ${t.border} flex items-center justify-center text-lg flex-shrink-0`}>
                           {cat.icon}
                         </div>
                         <div className="min-w-0">
-                          <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                          <h3 className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2">
                             {cat.label}
-                            <span className={`text-[10px] font-mono font-normal px-1.5 py-0.5 rounded ${t.bg} ${t.text}`}>
+                            <span className={`text-[11px] sm:text-xs font-mono font-normal px-1.5 py-0.5 rounded ${t.bg} ${t.text}`}>
                               {cat.count}
                             </span>
                           </h3>
-                          <p className="text-[10px] text-white/50 mt-px font-mono">{cat.subtitle}</p>
+                          <p className="text-[11px] sm:text-xs text-gray-500 dark:text-white/50 mt-px font-mono">{cat.subtitle}</p>
                         </div>
                       </div>
                       <Sparkline data={cat.sparkline} color={lineColor} />
@@ -444,7 +444,7 @@ export default function Skills() {
 
                             <div className="absolute -bottom-0.5 left-0 right-0 h-[2px] rounded-full bg-white/5 overflow-hidden opacity-0 group-hover/badge:opacity-100 transition-opacity duration-200">
                               <motion.div
-                                className={`h-full rounded-full ${t.dot.replace('bg-', 'bg-')}`}
+                                className={`h-full rounded-full ${t.dot}`}
                                 initial={{ width: 0 }}
                                 whileInView={{ width: `${(skill.level / 5) * 100}%` }}
                                 viewport={{ once: true }}
@@ -452,7 +452,7 @@ export default function Skills() {
                               />
                             </div>
 
-                            <div className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-gray-900 dark:bg-[#21262d] border border-gray-700 text-[10px] text-white whitespace-nowrap opacity-0 group-hover/badge:opacity-100 transition-opacity duration-200 pointer-events-none">
+                            <div className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-gray-900 dark:bg-[#21262d] border border-gray-700 text-[11px] sm:text-xs text-white whitespace-nowrap opacity-0 group-hover/badge:opacity-100 transition-opacity duration-200 pointer-events-none">
                               {levelLabel(skill.level)} · {skill.level}/5
                             </div>
                           </motion.div>

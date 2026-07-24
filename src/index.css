@@ -62,7 +62,7 @@
   }
 
   .card {
-    @apply glass glass-hover rounded-xl p-6 transition-all duration-300;
+    @apply glass glass-hover rounded-xl p-4 md:p-6 transition-all duration-300;
   }
 
   .card-glow {
@@ -98,5 +98,11 @@
 
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: 64px;
   }
 }

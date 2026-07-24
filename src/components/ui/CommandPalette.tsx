@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useTheme } from '../../context/ThemeContext'
 
 const commands = [
   { id: 'home', label: 'Go to Home', path: '/', icon: '🏠' },
@@ -23,11 +24,11 @@ export default function CommandPalette() {
     c.label.toLowerCase().includes(query.toLowerCase()),
   )
 
+  const { toggle } = useTheme()
+
   const toggleTheme = useCallback(() => {
-    const isDark = document.documentElement.classList.contains('dark')
-    document.documentElement.classList.toggle('dark', !isDark)
-    localStorage.setItem('portfolio-theme', !isDark ? 'dark' : 'light')
-  }, [])
+    toggle()
+  }, [toggle])
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {

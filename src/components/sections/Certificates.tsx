@@ -55,7 +55,7 @@ export default function Certificates() {
           <p className="section-subtitle">Professional certifications I hold</p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {certificates.map((cert, idx) => (
             <motion.a
               key={cert.id}
@@ -76,8 +76,8 @@ export default function Certificates() {
               <h3 className="text-sm font-semibold mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                 {cert.title}
               </h3>
-              <p className="text-xs text-gray-500">{cert.issuer}</p>
-              <p className="text-xs text-gray-400 mt-1">{cert.date}</p>
+<p className="text-xs text-gray-500 dark:text-gray-400">{cert.issuer}</p>
+               <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{cert.date}</p>
             </motion.a>
           ))}
         </div>

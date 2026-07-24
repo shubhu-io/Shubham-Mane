@@ -1,32 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-
-const posts = [
-  {
-    slug: 'building-scalable-react-apps',
-    title: 'Building Scalable React Applications',
-    description: 'Best practices for structuring large-scale React applications with TypeScript.',
-    date: '2024-03-15',
-    tags: ['React', 'TypeScript', 'Architecture'],
-    readingTime: 8,
-  },
-  {
-    slug: 'tailwind-css-tips',
-    title: 'Tailwind CSS Tips & Tricks',
-    description: 'Advanced Tailwind CSS patterns to improve your workflow and build better UIs.',
-    date: '2024-02-20',
-    tags: ['CSS', 'Tailwind', 'Design'],
-    readingTime: 6,
-  },
-  {
-    slug: 'github-actions-ci-cd',
-    title: 'GitHub Actions for CI/CD',
-    description: 'Setting up automated deployment pipelines with GitHub Actions.',
-    date: '2024-01-10',
-    tags: ['DevOps', 'GitHub', 'CI/CD'],
-    readingTime: 10,
-  },
-]
+import { posts } from '../../data/posts'
 
 export default function BlogSection() {
   return (
@@ -44,8 +18,11 @@ export default function BlogSection() {
           <p className="section-subtitle">Thoughts and tutorials</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {posts.map((post, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {[...posts]
+            .sort((a, b) => b.date.localeCompare(a.date))
+            .slice(0, 3)
+            .map((post, idx) => (
             <motion.div
               key={post.slug}
               initial={{ opacity: 0, y: 20 }}
@@ -71,7 +48,7 @@ export default function BlogSection() {
                   {post.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2 py-0.5 text-[10px] rounded bg-blue-500/10 text-blue-600 dark:text-blue-400"
+                      className="px-2 py-0.5 text-[11px] sm:text-xs rounded bg-blue-500/10 text-blue-600 dark:text-blue-400"
                     >
                       {tag}
                     </span>

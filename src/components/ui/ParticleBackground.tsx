@@ -30,6 +30,7 @@ export default function ParticleBackground() {
     function resize() {
       cvs.width = window.innerWidth
       cvs.height = window.innerHeight
+      createParticles(80)
     }
 
     function createParticles(count: number) {

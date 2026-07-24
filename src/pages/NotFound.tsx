@@ -15,7 +15,7 @@ export default function NotFound() {
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.5, type: 'spring' }}
-          className="text-8xl font-bold gradient-text mb-4"
+          className="text-6xl md:text-8xl font-bold gradient-text mb-4"
         >
           404
         </motion.div>
@@ -59,6 +59,7 @@ export default function NotFound() {
           <a
             href={siteConfig.social.resume}
             target="_blank"
+            rel="noopener noreferrer"
             className="btn-secondary"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -69,7 +70,7 @@ export default function NotFound() {
           <a
             href={siteConfig.social.resume}
             download
-            className="btn-secondary"
+            rel="noopener noreferrer"
             title="Download Resume"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

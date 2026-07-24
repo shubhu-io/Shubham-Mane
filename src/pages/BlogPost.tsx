@@ -1,169 +1,10 @@
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-
-const posts: Record<string, { title: string; date: string; tags: string[]; readingTime: number; content: string }> = {
-  'devops-with-terraform-and-aws': {
-    title: 'DevOps with Terraform & AWS: IaC Best Practices',
-    date: '2024-07-15',
-    tags: ['DevOps', 'Terraform', 'AWS', 'IaC'],
-    readingTime: 10,
-    content: `Infrastructure as Code (IaC) transforms how we manage cloud resources. Here's how to build a production-ready Terraform workflow on AWS.
-
-## Project Structure
-
-Organize Terraform code into modular, reusable components. Each module encapsulates a logical resource group like networking, compute, or storage.
-
-\`\`\`
-modules/
-├── networking/
-│   ├── main.tf
-│   ├── variables.tf
-│   └── outputs.tf
-├── compute/
-├── storage/
-└── database/
-\`\`\`
-
-## Remote State Management
-
-Store state files in S3 with DynamoDB locking to enable team collaboration and prevent state corruption.
-
-\`\`\`hcl
-terraform {
-  backend "s3" {
-    bucket         = "my-terraform-state"
-    key            = "prod/terraform.tfstate"
-    region         = "us-east-1"
-    dynamodb_table = "terraform-locks"
-    encrypt        = true
-  }
-}
-\`\`\`
-
-## Best Practices
-
-Use variables for configuration, outputs for exposing resource attributes, and workspaces for managing multiple environments like dev, staging, and production. Always pin provider versions and use terraform plan in CI/CD pipelines.`,
-  },
-  'building-scalable-react-apps': {
-    title: 'Building Scalable React Applications',
-    date: '2024-03-15',
-    tags: ['React', 'TypeScript', 'Architecture'],
-    readingTime: 8,
-    content: `When building React applications that need to scale, architecture decisions matter more than ever. In this post, we'll explore proven patterns and practices that help maintain code quality as your application grows.
-
-## Component Architecture
-
-Start with a clear component hierarchy. Separate concerns between container and presentational components, and use custom hooks to encapsulate business logic.
-
-\`\`\`tsx
-// Custom hook for data fetching
-function useUserData(userId: string) {
-  const [user, setUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    fetchUser(userId).then((data) => {
-      setUser(data)
-      setLoading(false)
-    })
-  }, [userId])
-
-  return { user, loading }
-}
-\`\`\`
-
-## State Management
-
-Choose the right tool for the job. Sometimes React's built-in useState and useReducer are enough.
-
-## TypeScript Integration
-
-Leverage TypeScript to catch errors early. Use generics for reusable components and strict typing for your state management.
-
-## Performance Optimization
-
-Implement code splitting with React.lazy and Suspense. Use React.memo for expensive components and virtualization for long lists.`,
-  },
-  'tailwind-css-tips': {
-    title: 'Tailwind CSS Tips & Tricks',
-    date: '2024-02-20',
-    tags: ['CSS', 'Tailwind', 'Design'],
-    readingTime: 6,
-    content: `Tailwind CSS has revolutionized how we write styles for the web. Here are some advanced tips to level up your Tailwind game.
-
-## Custom Configurations
-
-Extend the default theme in tailwind.config.js to match your design system. Create consistent spacing, colors, and typography scales.
-
-\`\`\`js
-module.exports = {
-  theme: {
-    extend: {
-      colors: {
-        brand: {
-          500: '#3b82f6',
-        },
-      },
-    },
-  },
-}
-\`\`\`
-
-## Component Patterns
-
-Use the @apply directive sparingly. Instead, create reusable component classes.
-
-## Responsive Design
-
-Master Tailwind's responsive prefixes. Start with mobile-first designs and progressively enhance for larger screens.`,
-  },
-  'github-actions-ci-cd': {
-    title: 'GitHub Actions for CI/CD',
-    date: '2024-01-10',
-    tags: ['DevOps', 'GitHub', 'CI/CD'],
-    readingTime: 10,
-    content: `GitHub Actions provides powerful CI/CD capabilities right inside your repository.
-
-## Workflow Structure
-
-Define your workflows in .github/workflows/. Each workflow can have multiple jobs.
-
-## Key Components
-
-Understand actions, runners, and events. Use matrix builds and cache dependencies.
-
-## Best Practices
-
-Use secrets for sensitive data, pin action versions, and always test your workflows locally.`,
-  },
-  'typescript-advanced-patterns': {
-    title: 'Advanced TypeScript Patterns',
-    date: '2023-12-05',
-    tags: ['TypeScript', 'JavaScript', 'Patterns'],
-    readingTime: 12,
-    content: `TypeScript offers powerful type system features.
-
-## Conditional Types
-
-Use conditional types to create type relationships.
-
-\`\`\`ts
-type IsString<T> = T extends string ? true : false
-\`\`\`
-
-## Template Literal Types
-
-Create precise type definitions for string-based APIs.
-
-## Mapped Types
-
-Transform existing types into new ones using mapped types.`,
-  },
-}
+import { postMap } from '../data/posts'
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>()
-  const post = slug ? posts[slug] : null
+  const post = slug ? postMap[slug] : null
 
   if (!post) {
     return (
@@ -230,40 +71,80 @@ export default function BlogPost() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="prose prose-gray dark:prose-invert max-w-none"
         >
-          {post.content.split('\n').map((line, idx) => {
-            if (line.startsWith('## ')) {
-              return (
-                <h2 key={idx} className="text-xl font-semibold mt-8 mb-3">
-                  {line.replace('## ', '')}
-                </h2>
-              )
-            }
-            if (line.startsWith('```')) {
-              return null
-            }
-            if (line.trim() === '') {
-              return <br key={idx} />
-            }
-            if (line.startsWith('```') === false) {
-              // Rough handling for inline code
+          {(() => {
+            const lines: React.ReactNode[] = []
+            let inCodeBlock = false
+            let codeLines: string[] = []
+
+            post.content.split('\n').forEach((line, idx) => {
+              if (line.startsWith('```')) {
+                if (inCodeBlock) {
+                  lines.push(
+                    <pre
+                      key={`code-${idx}`}
+                      className="bg-gray-100 dark:bg-[#21262d] rounded-lg p-4 overflow-x-auto scrollbar-hide text-sm font-mono mb-4"
+                    >
+                      <code>{codeLines.join('\n')}</code>
+                    </pre>,
+                  )
+                  codeLines = []
+                  inCodeBlock = false
+                } else {
+                  inCodeBlock = true
+                }
+                return
+              }
+
+              if (inCodeBlock) {
+                codeLines.push(line)
+                return
+              }
+
+              if (line.startsWith('## ')) {
+                lines.push(
+                  <h2 key={idx} className="text-xl font-semibold mt-8 mb-3 text-gray-900 dark:text-gray-100">
+                    {line.replace('## ', '')}
+                  </h2>,
+                )
+                return
+              }
+
+              if (line.trim() === '') {
+                lines.push(<br key={idx} />)
+                return
+              }
+
               const withCode = line.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 bg-gray-100 dark:bg-[#21262d] rounded text-sm font-mono">$1</code>')
               if (withCode !== line) {
-                return (
+                lines.push(
                   <p
                     key={idx}
                     className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4"
                     dangerouslySetInnerHTML={{ __html: withCode }}
-                  />
+                  />,
+                )
+              } else {
+                lines.push(
+                  <p key={idx} className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                    {line}
+                  </p>,
                 )
               }
-              return (
-                <p key={idx} className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-                  {line}
-                </p>
+            })
+
+            if (codeLines.length > 0) {
+              lines.push(
+                <pre
+                  key="code-trailing"
+                  className="bg-gray-100 dark:bg-[#21262d] rounded-lg p-4 overflow-x-auto scrollbar-hide text-sm font-mono mb-4"
+                >
+                  <code>{codeLines.join('\n')}</code>
+                </pre>,
               )
             }
-            return null
-          })}
+
+            return lines
+          })()}
         </motion.div>
       </article>
     </motion.div>

@@ -27,15 +27,17 @@ export default function TypingAnimation({ words }: TypingAnimationProps) {
     const timeout = setTimeout(
       () => {
         if (isDeleting) {
-          setCharIndex((prev) => prev - 1)
           if (charIndex === 0) {
             setIsDeleting(false)
             setWordIndex((prev) => (prev + 1) % words.length)
+          } else {
+            setCharIndex((prev) => prev - 1)
           }
         } else {
-          setCharIndex((prev) => prev + 1)
           if (charIndex === currentWord.length) {
             setIsPaused(true)
+          } else {
+            setCharIndex((prev) => prev + 1)
           }
         }
       },

@@ -22,7 +22,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.5 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 w-12 h-12 rounded-full glass glass-hover flex items-center justify-center z-40 shadow-lg"
+          className="fixed bottom-4 md:bottom-8 right-4 md:right-8 w-12 h-12 rounded-full glass glass-hover flex items-center justify-center z-40 shadow-lg"
           aria-label="Scroll to top"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

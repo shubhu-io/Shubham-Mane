@@ -28,7 +28,7 @@ export default function AnimatedCounter({
             const elapsed = currentTime - startTime
             const progress = Math.min(elapsed / duration, 1)
             const easeOut = 1 - Math.pow(1 - progress, 3)
-            setCount(Math.floor(easeOut * end))
+            setCount(Math.round(easeOut * end))
 
             if (progress < 1) {
               requestAnimationFrame(animate)
