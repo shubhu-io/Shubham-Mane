@@ -7,10 +7,10 @@ import { cn } from '../../utils/cn'
 import { siteConfig } from '../../config/site'
 
 const sectionLinks = [
-  { label: 'About', href: '/#about' },
-  { label: 'Skills', href: '/#skills' },
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'About', id: 'about' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Contact', id: 'contact' },
 ]
 
 export default function Navbar() {
@@ -64,13 +64,13 @@ export default function Navbar() {
             <>
               <span className="w-px h-5 bg-gray-200 dark:bg-[#30363d] mx-1" />
               {sectionLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
+                <button
+                  key={link.id}
+                  onClick={() => document.getElementById(link.id)?.scrollIntoView({ behavior: 'smooth' })}
                   className="px-3 py-2 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-[#21262d] rounded-lg transition-colors"
                 >
                   {link.label}
-                </a>
+                </button>
               ))}
             </>
           )}
@@ -174,13 +174,16 @@ export default function Navbar() {
               ))}
               <hr className="my-2 border-gray-200 dark:border-[#30363d]" />
               {sectionLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="block px-3 py-3 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#21262d] rounded-lg transition-colors"
+                <button
+                  key={link.id}
+                  onClick={() => {
+                    document.getElementById(link.id)?.scrollIntoView({ behavior: 'smooth' })
+                    setMobileOpen(false)
+                  }}
+                  className="block px-3 py-3 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-[#21262d] rounded-lg transition-colors text-left w-full"
                 >
                   {link.label}
-                </a>
+                </button>
               ))}
               <hr className="my-2 border-gray-200 dark:border-[#30363d]" />
               <div className="flex items-center gap-2 px-3 py-2">

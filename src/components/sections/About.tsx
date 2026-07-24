@@ -30,13 +30,13 @@ export default function About() {
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+            <p className="text-base sm:text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
               I'm an entry-level AWS Cloud/DevOps Engineer with a B.Tech in
               Computer Science and hands-on experience designing, provisioning,
               and automating cloud infrastructure on AWS. I love turning complex
               infrastructure challenges into scalable, automated solutions.
             </p>
-            <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
               Skilled in Infrastructure as Code with Terraform, Linux system
               administration, Python scripting, networking fundamentals, and
               automation. Strong troubleshooting mindset, fast learner, and eager

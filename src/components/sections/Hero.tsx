@@ -28,7 +28,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-className="text-3xl md:text-4xl lg:text-6xl xl:text-7xl font-bold mb-4"
+className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4"
          >
            <span className="whitespace-normal">Hi, I'm {siteConfig.author.name}</span>
         </motion.h1>
@@ -78,7 +78,7 @@ className="text-3xl md:text-4xl lg:text-6xl xl:text-7xl font-bold mb-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-2xl md:text-3xl lg:text-4xl text-gray-600 dark:text-gray-400 mb-4"
+          className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-gray-600 dark:text-gray-400 mb-4"
         >
           <TypingAnimation
             words={[
@@ -94,7 +94,7 @@ className="text-3xl md:text-4xl lg:text-6xl xl:text-7xl font-bold mb-4"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="text-base md:text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto mb-8"
+          className="text-base sm:text-lg md:text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto mb-8"
         >
           {siteConfig.author.bio}
         </motion.p>

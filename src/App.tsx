@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
-import { AnimatePresence } from 'framer-motion'
+import { Routes, Route } from 'react-router-dom'
 import Layout from './components/layout/Layout'
 import LoadingSkeleton from './components/ui/LoadingSkeleton'
 import CursorGlow from './components/ui/CursorGlow'
@@ -12,23 +11,19 @@ const Resume = lazy(() => import('./pages/Resume'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 export default function App() {
-  const location = useLocation()
-
   return (
     <>
       <CursorGlow />
       <Suspense fallback={<LoadingSkeleton />}>
-        <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<Layout />}>
-              <Route index element={<Home />} />
-              <Route path="blog" element={<Blog />} />
-              <Route path="blog/:slug" element={<BlogPost />} />
-              <Route path="resume" element={<Resume />} />
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
-        </AnimatePresence>
+        <Routes>
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="blog" element={<Blog />} />
+            <Route path="blog/:slug" element={<BlogPost />} />
+            <Route path="resume" element={<Resume />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
       </Suspense>
     </>
   )

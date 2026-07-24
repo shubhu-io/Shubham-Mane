@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from '../../context/ThemeContext'
 
@@ -19,6 +19,7 @@ export default function CommandPalette() {
   const [selectedIdx, setSelectedIdx] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
+  const location = useLocation()
 
   const filtered = commands.filter((c) =>
     c.label.toLowerCase().includes(query.toLowerCase()),
@@ -51,6 +52,8 @@ export default function CommandPalette() {
     }
   }, [open])
 
+  const onHome = location.pathname === '/'
+
   function execute(item: (typeof filtered)[0]) {
     setOpen(false)
     setQuery('')
@@ -61,10 +64,19 @@ export default function CommandPalette() {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } else if (item.path.startsWith('/#')) {
       const id = item.path.slice(2)
-      navigate('/')
-      setTimeout(() => {
+      if (onHome) {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-      }, 100)
+      } else {
+        navigate('/')
+        const waitForHome = setInterval(() => {
+          const el = document.getElementById(id)
+          if (el) {
+            clearInterval(waitForHome)
+            el.scrollIntoView({ behavior: 'smooth' })
+          }
+        }, 50)
+        setTimeout(() => clearInterval(waitForHome), 3000)
+      }
     } else {
       navigate(item.path)
     }
