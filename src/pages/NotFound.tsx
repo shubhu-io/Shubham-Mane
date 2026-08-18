@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { siteConfig } from '../config/site'
+import { useSiteConfig } from '../context/SiteConfigContext'
 
 export default function NotFound() {
+  const siteConfig = useSiteConfig()
   return (
     <motion.div
       initial={{ opacity: 0 }}

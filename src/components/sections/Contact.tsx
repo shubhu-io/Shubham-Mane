@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ExternalLink } from 'lucide-react'
-import { siteConfig } from '../../config/site'
+import { useSiteConfig } from '../../context/SiteConfigContext'
 
 const iconPaths: Record<string, (cls: string) => JSX.Element> = {
   linkedin: (cls) => (
@@ -26,7 +26,8 @@ const iconPaths: Record<string, (cls: string) => JSX.Element> = {
   ),
 }
 
-const socialEntries = [
+function buildSocialEntries(siteConfig: ReturnType<typeof useSiteConfig>) {
+  return [
   { key: 'linkedin' as const, name: 'LinkedIn', subtitle: 'Connect professionally', url: siteConfig.social.linkedin, color: '#0A66C2' },
   { key: 'github' as const, name: 'GitHub', subtitle: 'View my code', url: siteConfig.social.github, color: '#6e5494' },
   { key: 'twitter' as const, name: 'X / Twitter', subtitle: '@shubh__m_', url: siteConfig.social.twitter, color: '#000000' },
@@ -65,6 +66,7 @@ const socialEntries = [
     ),
   },
 ].filter((s) => s.url)
+}
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -85,6 +87,8 @@ const cardVariants = {
 }
 
 export default function Contact() {
+  const siteConfig = useSiteConfig()
+  const socialEntries = buildSocialEntries(siteConfig)
   return (
     <section id="contact" className="py-20 px-4">
       <div className="max-w-5xl mx-auto">

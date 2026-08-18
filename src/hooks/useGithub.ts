@@ -56,6 +56,10 @@ export function useGitHubPinnedRepos(username: string) {
   return useFetch(() => github.getPinnedRepos(username))
 }
 
+export function useGitHubAllRepos(username: string) {
+  return useFetch(() => github.getAllRepos(username))
+}
+
 export function useGitHubLanguages(username: string) {
   return useFetch(() => github.getAggregatedLanguages(username))
 }

@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
 import TypingAnimation from '../ui/TypingAnimation'
-import { siteConfig } from '../../config/site'
+import { useSiteConfig } from '../../context/SiteConfigContext'
 
 export default function Hero() {
+  const siteConfig = useSiteConfig()
   return (
     <section className="min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       <div className="text-center max-w-3xl">

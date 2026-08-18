@@ -4,12 +4,21 @@ import type { Experience as ExperienceType } from '../../types/portfolio'
 const experiences: ExperienceType[] = [
   {
     id: '1',
-    company: 'NDI Techsys',
+    company: 'NDVTechsys',
     role: 'AI/ML Intern',
     period: 'Jan 2025',
     description:
-      'Maintained technical documentation and tracked project tasks across the SDLC. Contributed to data handling and analytical model workflows, supporting experimentation, evaluation, and reproducibility of results.',
-    techStack: ['Python', 'Data Analysis', 'Documentation', 'SDLC'],
+      'Supported data preprocessing and model evaluation for machine learning workflows, helping validate reproducibility across experiment runs. Tracked project tasks and maintained technical documentation across the SDLC, and collaborated with engineering and product stakeholders to translate business needs into technical tasks.',
+    techStack: ['Python', 'Machine Learning', 'Data Preprocessing', 'Documentation', 'SDLC'],
+  },
+  {
+    id: '2',
+    company: 'Self-Driven Practice',
+    role: 'IT Infrastructure Practice',
+    period: '',
+    description:
+      'Configured Windows Server with Active Directory, DNS, and DHCP in VMware/VirtualBox labs, automating admin tasks with PowerShell. Practiced subnetting, routing, and VLAN segmentation directly mapped to AWS VPC and security group design.',
+    techStack: ['Windows Server', 'Active Directory', 'DNS', 'DHCP', 'PowerShell', 'VMware'],
   },
 ]
 

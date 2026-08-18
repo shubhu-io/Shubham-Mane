@@ -9,3 +9,5 @@ dist
 cache
 .vite
 .vscode
+tsconfig.tsbuildinfo
+update/

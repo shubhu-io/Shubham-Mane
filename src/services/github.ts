@@ -42,6 +42,18 @@ export async function getPinnedRepos(username: string): Promise<GitHubRepo[]> {
   }
 }
 
+export async function getAllRepos(username: string): Promise<GitHubRepo[]> {
+  const all: GitHubRepo[] = []
+  let page = 1
+  while (page <= 4) {
+    const repos = await getRepos(username, page)
+    all.push(...repos)
+    if (repos.length < PER_PAGE) break
+    page++
+  }
+  return all
+}
+
 export async function getRepoLanguages(owner: string, repo: string): Promise<GitHubLanguageStats> {
   return fetchGithub<GitHubLanguageStats>(
     `${BASE_URL}/repos/${owner}/${repo}/languages`,

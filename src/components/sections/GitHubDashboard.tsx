@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion'
 import { useGitHubUser, useGitHubPinnedRepos, useGitHubLanguages, useGitHubOrgs } from '../../hooks/useGithub'
-import { siteConfig } from '../../config/site'
+import { useSiteConfig } from '../../context/SiteConfigContext'
 import { getStatsCardUrl, getTopLanguagesUrl, getSnakeUrl } from '../../services/github'
 import { CardSkeleton, StatSkeleton } from '../ui/LoadingSkeleton'
 import AnimatedCounter from '../ui/AnimatedCounter'
 
 export default function GitHubDashboard() {
+  const siteConfig = useSiteConfig()
   const username = siteConfig.github.username
   const { data: user, loading: userLoading, error: userError } = useGitHubUser(username)
   const { data: repos, loading: reposLoading } = useGitHubPinnedRepos(username)

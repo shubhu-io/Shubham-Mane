@@ -4,26 +4,12 @@ import type { Education as EducationType } from '../../types/portfolio'
 const educationList: EducationType[] = [
   {
     id: '1',
-    institution: 'P.E.S. College of Engineering, Chhatrapati Sambhaji Nagar',
-    degree: 'B.Tech, Computer Science',
-    period: '2021 - 2025',
+    institution: 'P.E.S. College of Engineering, Aurangabad',
+    degree: 'B.Tech, Computer Science & Engineering',
+    period: '2020 - 2024',
     description:
-      'Graduated with a strong foundation in computer science, cloud computing, and infrastructure automation.',
-    gpa: '7.65',
-  },
-  {
-    id: '2',
-    institution: 'Milind College of Science, Chhatrapati Sambhaji Nagar',
-    degree: 'Higher Secondary Certificate (H.S.C.)',
-    period: '',
-    description: 'Completed higher secondary education in science.',
-  },
-  {
-    id: '3',
-    institution: 'Little Flower High School, Chhatrapati Sambhaji Nagar',
-    degree: 'Secondary School Certificate (S.S.C.)',
-    period: '',
-    description: 'Completed secondary education.',
+      'Dr. Babasaheb Ambedkar Technological University (DBATU). Built a strong foundation in computer science, cloud computing, and infrastructure automation.',
+    gpa: '7.65 / 10',
   },
 ]
 

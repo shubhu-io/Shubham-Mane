@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion'
 
 const highlights = [
-  { label: 'AWS Services', value: '10+' },
-  { label: 'Cloud Projects', value: '3+' },
-  { label: 'Certifications', value: '5' },
-  { label: 'Languages', value: '3' },
+  { label: 'Projects Built', value: '15+' },
+  { label: 'GitHub Repos', value: '65+' },
+  { label: 'Commits This Year', value: '500+' },
+  { label: 'Tech Stacks', value: '10+' },
 ]
 
 export default function About() {
@@ -31,19 +31,20 @@ export default function About() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <p className="text-base sm:text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
-              I'm an entry-level AWS Cloud/DevOps Engineer with a B.Tech in
-              Computer Science and hands-on experience designing, provisioning,
-              and automating cloud infrastructure on AWS. I love turning complex
-              infrastructure challenges into scalable, automated solutions.
+              I'm a Full Stack Developer and Cloud/DevOps enthusiast who loves
+              building production-ready applications from scratch. I turn complex
+              problems into clean, scalable solutions — whether it's a microservices
+              architecture on Kubernetes or a full-stack MERN app with CI/CD.
             </p>
             <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+              Open to Full Stack, Backend, DevOps, and Cloud Engineering roles.
               Skilled in Infrastructure as Code with Terraform, Linux system
-              administration, Python scripting, networking fundamentals, and
-              automation. Strong troubleshooting mindset, fast learner, and eager
-              to contribute to a cloud, DevOps, or SRE team.
+              administration, cloud on AWS, and automation. Strong troubleshooting
+              mindset, fast learner, and passionate about the intersection of
+              full-stack development, cloud infrastructure, and DevOps practices.
             </p>
             <div className="flex flex-wrap gap-3">
-              {['AWS', 'Terraform', 'Linux', 'Python', 'Shell Scripting', 'SQL'].map(
+              {['AWS', 'Terraform', 'Docker', 'Kubernetes', 'Linux', 'React', 'Node.js', 'Python'].map(
                 (tech) => (
                   <span
                     key={tech}

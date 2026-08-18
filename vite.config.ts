@@ -4,7 +4,7 @@ import { resolve } from 'path'
 
 export default defineConfig(({ command }) => ({
   plugins: [react()],
-  base: command === 'serve' ? '/' : '/Shubham-Mane/',
+  base: './',
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),

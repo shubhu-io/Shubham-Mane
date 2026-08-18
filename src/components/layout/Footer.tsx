@@ -1,6 +1,7 @@
-import { siteConfig } from '../../config/site'
+import { useSiteConfig } from '../../context/SiteConfigContext'
 
 export default function Footer() {
+  const siteConfig = useSiteConfig()
   const year = new Date().getFullYear()
 
   return (

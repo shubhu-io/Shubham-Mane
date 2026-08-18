@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import ThemeSwitcher from '../ui/ThemeSwitcher'
 import CommandPalette from '../ui/CommandPalette'
 import { cn } from '../../utils/cn'
-import { siteConfig } from '../../config/site'
+import { useSiteConfig } from '../../context/SiteConfigContext'
 
 const sectionLinks = [
   { label: 'About', id: 'about' },
@@ -14,6 +14,7 @@ const sectionLinks = [
 ]
 
 export default function Navbar() {
+  const siteConfig = useSiteConfig()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
