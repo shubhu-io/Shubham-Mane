@@ -82,8 +82,8 @@ export default function Resume() {
               <span className="text-gray-700 dark:text-gray-300">Networking Fundamentals, Cloud Computing, Infrastructure as Code (IaC), Problem Solving</span>
             </div>
             <div>
-              <span className="font-semibold">Communication:</span>{' '}
-              <span className="text-gray-700 dark:text-gray-300">Technical documentation, explaining project decisions, clarifying requirements and reporting test results</span>
+              <span className="font-semibold">Teamwork and communication:</span>{' '}
+              <span className="text-gray-700 dark:text-gray-300">Cross-functional collaboration, active listening, clarifying requirements, technical documentation and sharing test results</span>
             </div>
             <div>
               <span className="font-semibold">Tools:</span>{' '}
@@ -144,7 +144,7 @@ export default function Resume() {
             <ul className="text-sm text-gray-700 dark:text-gray-300 list-disc list-inside space-y-1">
               <li>Maintained technical documentation and tracked project tasks across the SDLC, supporting on-time delivery of AI/ML initiatives in a cross-functional team.</li>
               <li>Contributed to data handling and analytical model workflows, supporting experimentation, evaluation, and reproducibility of results.</li>
-              <li>Coordinated with engineering and product stakeholders to clarify requirements, applying structured problem-solving transferable to cloud/DevOps workflows.</li>
+              <li>Worked with engineering and product teams to clarify requirements and documented experiments so teammates could reproduce the results.</li>
             </ul>
           </div>
         </motion.div>

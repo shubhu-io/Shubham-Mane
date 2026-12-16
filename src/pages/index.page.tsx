@@ -71,7 +71,7 @@ export default function Home() {
       <div><h2>About me</h2>
         <p>I’m Shubham, a B.Tech graduate in Computer Science Engineering based in Maharashtra. I enjoy figuring out what happens after someone clicks a button, from the request leaving the browser to the Linux service that handles it.</p>
         <p>One question shaped my three-tier AWS project. How should a load balancer react if the database goes offline? I built separate checks so the application could report that it was running while also showing that it couldn’t serve database requests.</p>
-        <p>During my AI/ML internship at NDVTechsys, I helped prepare data, evaluate models and document experiments. I learned to clarify requirements before starting a test and explain the results so a teammate could reproduce the experiment.</p>
+        <p>During my AI/ML internship at NDVTechsys, I helped prepare data, evaluate models and document experiments. I worked with engineering and product teams to clarify requirements before testing. I documented the steps and results so teammates could repeat each experiment.</p>
         <p>Through the 90 Days of DevOps challenge, I practice Linux troubleshooting, container networking and CI/CD automation. I’m looking for my first full-time role in software or cloud engineering where I can build features and help keep them reliable after release.</p>
         <div className="flex flex-wrap gap-x-6">
           <Link href="/resume/" className="action">View resume ↗</Link>
@@ -82,7 +82,7 @@ export default function Home() {
     <section className="wrap blockSection">
       <h2>How I work</h2>
       <div className="grid md:grid-cols-3 gap-4">
-        <article className="panel p-6"><h3>Clear communication</h3><p>I write down setup steps and troubleshooting notes so someone else can repeat a lab and follow my decisions.</p><a className="action" href={github + '/' + challengePath}>Read my lab notes ↗</a></article>
+        <article className="panel p-6"><h3>Teamwork and communication</h3><p>I listen to teammates’ questions, check that we agree on the goal and share troubleshooting notes so others can pick up where I left off.</p><a className="action" href={github + '/' + challengePath}>Read my lab notes ↗</a></article>
         <article className="panel p-6"><h3>Persistence</h3><p>When a build fails, I work through the pipeline one stage at a time, check the logs and test the fix against the same build.</p><Link className="action" href="/projects/jenkins/">See the pipeline →</Link></article>
         <article className="panel p-6"><h3>Attention to detail</h3><p>For my task API, I wrote tests for missing titles, length limits and invalid priorities so callers get consistent feedback.</p><Link className="action" href="/projects/task-api/">Explore the API →</Link></article>
       </div>
