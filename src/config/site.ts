@@ -8,7 +8,7 @@ export const siteConfig = {
     name: 'Shubham Mane',
     email: 'shubhamane10@gmail.com',
     username: 'shubhu-io',
-    avatar: `${import.meta.env.BASE_URL}shubhma_mane.jpg`,
+    avatar: `${import.meta.env.BASE_URL}shubham-mane.jpg`,
     bio: 'B.Tech Computer Science graduate with hands-on experience building and automating AWS cloud infrastructure using Terraform, Docker, and CI/CD tooling. Eager to contribute in a Cloud, DevOps, or SRE role.',
     location: 'Chhatrapati Sambhajinagar, Maharashtra, India',
     available: true,
@@ -35,7 +35,6 @@ export const siteConfig = {
   },
   github: {
     username: 'shubhu-io',
-    token: import.meta.env.VITE_GITHUB_TOKEN || '',
   },
   theme: {
     defaultDark: true,

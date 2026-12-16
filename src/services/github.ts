@@ -7,10 +7,6 @@ const headers: Record<string, string> = {
   Accept: 'application/vnd.github.v3+json',
 }
 
-const token = import.meta.env.VITE_GITHUB_TOKEN
-if (token) {
-  headers.Authorization = `Bearer ${token}`
-}
 
 async function fetchGithub<T>(url: string): Promise<T> {
   const response = await fetch(url, { headers })

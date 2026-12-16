@@ -1,173 +1,29 @@
-# Portfolio Website
+# Shubham Mane · Engineering portfolio
 
-A modern, responsive personal portfolio website built with React, TypeScript, and Vite.  
-**Live:** [https://shubhu-io.github.io/Shubham-Mane/](https://shubhu-io.github.io/Shubham-Mane/)
+Next.js Pages Router, TypeScript, Tailwind CSS, Framer Motion, Lucide and Mermaid. The site exports static HTML for the homepage, eight case studies, blog, résumé and error page.
 
-## Features
+## Local development
 
-- **React 18** + **TypeScript** for type-safe development
-- **Vite** for fast builds and HMR
-- **Tailwind CSS** for utility-first styling
-- **Framer Motion** for smooth animations
-- **React Router** for client-side routing
-- **Dark/Light Mode** with system preference detection
-- **GitHub API Integration** for live stats and repositories
-- **Glassmorphism UI** with modern design patterns
-- **Interactive Components**: Command palette, typing animation, particle background, cursor glow
-- **SEO Optimized** with semantic HTML and meta tags
-- **Performance**: Code splitting, lazy loading, image optimization
-- **Responsive**: Mobile, tablet, and desktop support
-- **SPA Ready**: 404.html for GitHub Pages routing
+Use Node.js 22 and npm. Run `npm ci`, then `npm run dev` and open http://localhost:3000. Run `npm run build` for type checking and static export to `out/`. Run `npm run preview` for a local preview of that export.
 
-## Sections
+The Next.js configuration discovers only files ending in `.page.tsx` under `src/pages`. The prior Vite source is outside the active page graph. Portfolio data lives in `src/engineering/profile.ts` and `src/engineering/projects.ts`. Mermaid renders only author-supplied graphs in strict mode. Terminal input is matched against a local command list.
 
-- Hero with typing animation
-- About with stats
-- Skills with progress bars
-- Work Experience timeline
-- Education
-- Projects with search, filter, and sort
-- GitHub Dashboard with stats, languages, contribution graph
-- Certifications
-- Career Timeline
-- Blog
-- Contact form
-- 404 page
+## Configuration
 
-## Getting Started
+Set these optional public build variables in `.env.local` before starting or building.
 
-### Prerequisites
+- `NEXT_PUBLIC_SITE_URL` sets the canonical origin, without a trailing slash. Defaults to https://shubhu-io.github.io.
+- `NEXT_PUBLIC_BASE_PATH` sets a hosting prefix such as `/Shubham-Mane`. Leave it unset for root hosting.
+- `NEXT_PUBLIC_FORMSPREE_ID` sets a public Formspree form ID. Without it the form opens a prefilled email draft. Configure allowed origins and spam protection in Formspree.
 
-- Node.js 18+
-- npm
+Public variables appear in browser code. Keep credentials and API tokens out of them. The dashboard reads public GitHub REST endpoints anonymously. Each panel can retry failed requests. Language counts cover up to 100 recently updated non-fork repositories with a primary language. Challenge folders and numbered problem directories represent published material, not verified completion. Directory listings are limited to the first 1,000 entries returned by GitHub.
 
-### Installation
+## Deployment
 
-```bash
-npm install
-```
+In GitHub Settings → Pages, choose GitHub Actions. The workflow builds pull requests and deploys pushes to main or master or a manual run. It targets https://shubhu-io.github.io/Shubham-Mane/. Set the repository variable `FORMSPREE_ID` to enable direct form delivery. For a different hosting destination update the workflow prefix, canonical origin, robots.txt and sitemap.xml. Check direct loads of /projects/aws/ and /blog/ beneath the configured prefix after publishing.
 
-### Development
+For root hosting, serve the contents of `out/` with directory indexes enabled. A Docker build is also available with `docker build -t portfolio .` and `docker run --rm -p 8080:80 portfolio`.
 
-```bash
-npm run dev
-```
+## Evidence and assets
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
-
-### Build
-
-```bash
-npm run build
-```
-
-The output will be in the `dist` directory.
-
-### Preview
-
-```bash
-npm run preview
-```
-
-## Deployment to GitHub Pages
-
-### Option 1: GitHub Actions (Recommended)
-
-1. Push the repository to GitHub
-2. Go to **Settings > Pages > Source**: Select "GitHub Actions"
-3. The workflow in `.github/workflows/deploy.yml` will auto-deploy on pushes to `main`
-
-### Option 2: Manual Deployment
-
-Update `vite.config.ts` with your base path:
-
-```ts
-base: '/your-repo-name/'
-```
-
-Then:
-
-```bash
-npm run build
-npm run deploy
-```
-
-### Environment Variables (Optional)
-
-| Variable | Purpose |
-|----------|---------|
-| `VITE_GITHUB_TOKEN` | GitHub API token (increases rate limit) |
-| `VITE_FORMSPREE_ID` | Formspree form ID for contact form |
-
-Create a `.env` file:
-
-```
-VITE_GITHUB_TOKEN=ghp_xxxxxxxxxxxx
-VITE_FORMSPREE_ID=your-form-id
-```
-
-## Customization
-
-### Site Configuration
-
-Edit `src/config/site.ts`:
-
-- `author` - Your name, bio, avatar, social links
-- `github.username` - Your GitHub username
-- `social` - Your social media URLs
-
-### Skills
-
-Edit the `skills` array in `src/components/sections/Skills.tsx`
-
-### Projects
-
-Edit the `projects` array in `src/components/sections/Projects.tsx`
-
-### Experience
-
-Edit the `experiences` array in `src/components/sections/Experience.tsx`
-
-### Blog Posts
-
-Edit the `posts` arrays in `src/pages/Blog.tsx` and `src/pages/BlogPost.tsx`
-
-### Theme
-
-The color scheme can be customized in `tailwind.config.js` under the `colors` section.
-
-## Folder Structure
-
-```
-src/
-├── components/
-│   ├── layout/       # Navbar, Footer, Layout
-│   ├── sections/     # Hero, About, Skills, Projects, etc.
-│   └── ui/          # Reusable UI components
-├── pages/            # Home, Blog, BlogPost, NotFound
-├── hooks/            # Custom React hooks
-├── context/          # Theme context provider
-├── types/            # TypeScript type definitions
-├── services/         # GitHub API service
-├── utils/            # Utility functions
-├── config/           # Site configuration
-├── constants/        # Constants
-├── assets/           # Static assets
-├── styles/           # Global styles
-├── App.tsx           # Root component with routing
-├── main.tsx          # Entry point
-└── index.css         # Tailwind imports and global styles
-```
-
-## Tech Stack
-
-- [React](https://reactjs.org/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Vite](https://vitejs.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [React Router](https://reactrouter.com/)
-
-## License
-
-MIT
+Add verified screenshots and credential URLs as they become available. AWS screenshots link to the public project. The Compose design and its related repository use different application stacks. Technology marks in `public/tech` are from Iconify Logos and Devicon, subject to their respective brand terms. Generic protocols use Lucide symbols. Fonts are served locally from Fontsource.

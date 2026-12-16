@@ -118,10 +118,43 @@ const categories = [
       { name: 'VMware / VirtualBox', icon: '📦', level: 3 },
     ],
   },
+  {
+    key: 'ai',
+    label: 'AI/ML & Gen AI',
+    subtitle: 'Machine Learning · LLMs · Prompting',
+    icon: '🤖',
+    span: 'md:col-span-6',
+    count: 7,
+    sparkline: [30, 45, 40, 55, 50, 65, 70],
+    skills: [
+      { name: 'Machine Learning', icon: '🤖', level: 4 },
+      { name: 'Deep Learning', icon: '🧠', level: 3 },
+      { name: 'NLP / Text Analytics', icon: '💬', level: 3 },
+      { name: 'LLMs / Gen AI', icon: '⚡', level: 4 },
+      { name: 'Prompt Engineering', icon: '🎯', level: 4 },
+      { name: 'RAG / Gemini API', icon: '🔗', level: 3 },
+      { name: 'Data Analysis', icon: '📈', level: 3 },
+    ],
+  },
+  {
+    key: 'vibe',
+    label: 'Vibe Coding & AI Tools',
+    subtitle: 'AI-Assisted Development · Prototyping',
+    icon: '🧑‍💻',
+    span: 'md:col-span-6',
+    count: 4,
+    sparkline: [45, 60, 55, 75],
+    skills: [
+      { name: 'AI-Assisted Development', icon: '⚡', level: 5 },
+      { name: 'OpenCode / Cursor', icon: '🛠️', level: 4 },
+      { name: 'Claude / Copilot', icon: '🤖', level: 4 },
+      { name: 'Rapid Prototyping', icon: '🚀', level: 4 },
+    ],
+  },
 ]
 
 type ColorTheme = 'default' | 'neon' | 'ocean' | 'forest' | 'sunset'
-type FilterKey = 'all' | 'aws' | 'cicd' | 'iac' | 'lang' | 'os' | 'net' | 'rel'
+type FilterKey = 'all' | 'aws' | 'cicd' | 'iac' | 'lang' | 'os' | 'net' | 'rel' | 'ai' | 'vibe'
 
 const filters: { key: FilterKey; label: string; icon: string }[] = [
   { key: 'all', label: 'All', icon: '📌' },
@@ -132,6 +165,8 @@ const filters: { key: FilterKey; label: string; icon: string }[] = [
   { key: 'os', label: 'OS', icon: '🐧' },
   { key: 'net', label: 'Networking', icon: '🌐' },
   { key: 'rel', label: 'Reliability', icon: '🛠️' },
+  { key: 'ai', label: 'AI/ML', icon: '🤖' },
+  { key: 'vibe', label: 'Vibe Code', icon: '🧑‍💻' },
 ]
 
 const colorThemes: Record<ColorTheme, Record<string, { gradient: string; border: string; bg: string; text: string; dot: string }>> = {
@@ -143,6 +178,8 @@ const colorThemes: Record<ColorTheme, Record<string, { gradient: string; border:
     os: { gradient: 'from-cyan-500 to-teal-500', border: 'border-cyan-500/30', bg: 'bg-cyan-500/10', text: 'text-cyan-600 dark:text-cyan-400', dot: 'bg-cyan-400' },
     net: { gradient: 'from-violet-500 to-indigo-500', border: 'border-violet-500/30', bg: 'bg-violet-500/10', text: 'text-violet-600 dark:text-violet-400', dot: 'bg-violet-400' },
     rel: { gradient: 'from-yellow-500 to-orange-500', border: 'border-yellow-500/30', bg: 'bg-yellow-500/10', text: 'text-yellow-600 dark:text-yellow-400', dot: 'bg-yellow-400' },
+    ai: { gradient: 'from-emerald-500 to-green-500', border: 'border-emerald-500/30', bg: 'bg-emerald-500/10', text: 'text-emerald-600 dark:text-emerald-400', dot: 'bg-emerald-400' },
+    vibe: { gradient: 'from-fuchsia-500 to-purple-500', border: 'border-fuchsia-500/30', bg: 'bg-fuchsia-500/10', text: 'text-fuchsia-600 dark:text-fuchsia-400', dot: 'bg-fuchsia-400' },
   },
   neon: {
     aws: { gradient: 'from-fuchsia-500 to-rose-500', border: 'border-fuchsia-500/40', bg: 'bg-fuchsia-500/15', text: 'text-fuchsia-400 dark:text-fuchsia-300', dot: 'bg-fuchsia-400' },
@@ -152,6 +189,8 @@ const colorThemes: Record<ColorTheme, Record<string, { gradient: string; border:
     os: { gradient: 'from-teal-400 to-cyan-500', border: 'border-teal-400/40', bg: 'bg-teal-400/15', text: 'text-teal-400 dark:text-teal-300', dot: 'bg-teal-400' },
     net: { gradient: 'from-indigo-400 to-violet-400', border: 'border-indigo-400/40', bg: 'bg-indigo-400/15', text: 'text-indigo-400 dark:text-indigo-300', dot: 'bg-indigo-400' },
     rel: { gradient: 'from-amber-400 to-orange-500', border: 'border-amber-400/40', bg: 'bg-amber-400/15', text: 'text-amber-400 dark:text-amber-300', dot: 'bg-amber-400' },
+    ai: { gradient: 'from-green-400 to-emerald-400', border: 'border-green-400/40', bg: 'bg-green-400/15', text: 'text-green-400 dark:text-green-300', dot: 'bg-green-400' },
+    vibe: { gradient: 'from-pink-400 to-fuchsia-400', border: 'border-pink-400/40', bg: 'bg-pink-400/15', text: 'text-pink-400 dark:text-pink-300', dot: 'bg-pink-400' },
   },
   ocean: {
     aws: { gradient: 'from-blue-600 to-blue-800', border: 'border-blue-500/30', bg: 'bg-blue-500/10', text: 'text-blue-600 dark:text-blue-400', dot: 'bg-blue-400' },
@@ -161,6 +200,8 @@ const colorThemes: Record<ColorTheme, Record<string, { gradient: string; border:
     os: { gradient: 'from-sky-400 to-cyan-500', border: 'border-sky-400/30', bg: 'bg-sky-400/10', text: 'text-sky-600 dark:text-sky-400', dot: 'bg-sky-400' },
     net: { gradient: 'from-indigo-500 to-violet-600', border: 'border-indigo-500/30', bg: 'bg-indigo-500/10', text: 'text-indigo-600 dark:text-indigo-400', dot: 'bg-indigo-400' },
     rel: { gradient: 'from-blue-400 to-indigo-500', border: 'border-blue-400/30', bg: 'bg-blue-400/10', text: 'text-blue-600 dark:text-blue-400', dot: 'bg-blue-400' },
+    ai: { gradient: 'from-emerald-500 to-teal-600', border: 'border-emerald-500/30', bg: 'bg-emerald-500/10', text: 'text-emerald-600 dark:text-emerald-400', dot: 'bg-emerald-400' },
+    vibe: { gradient: 'from-fuchsia-500 to-purple-600', border: 'border-fuchsia-500/30', bg: 'bg-fuchsia-500/10', text: 'text-fuchsia-600 dark:text-fuchsia-400', dot: 'bg-fuchsia-400' },
   },
   forest: {
     aws: { gradient: 'from-amber-600 to-yellow-600', border: 'border-amber-600/30', bg: 'bg-amber-600/10', text: 'text-amber-600 dark:text-amber-400', dot: 'bg-amber-400' },
@@ -170,6 +211,8 @@ const colorThemes: Record<ColorTheme, Record<string, { gradient: string; border:
     os: { gradient: 'from-teal-600 to-emerald-600', border: 'border-teal-600/30', bg: 'bg-teal-600/10', text: 'text-teal-600 dark:text-teal-400', dot: 'bg-teal-400' },
     net: { gradient: 'from-violet-600 to-indigo-700', border: 'border-violet-600/30', bg: 'bg-violet-600/10', text: 'text-violet-600 dark:text-violet-400', dot: 'bg-violet-400' },
     rel: { gradient: 'from-yellow-600 to-amber-700', border: 'border-yellow-600/30', bg: 'bg-yellow-600/10', text: 'text-yellow-600 dark:text-yellow-400', dot: 'bg-yellow-400' },
+    ai: { gradient: 'from-green-600 to-emerald-700', border: 'border-green-600/30', bg: 'bg-green-600/10', text: 'text-green-600 dark:text-green-400', dot: 'bg-green-400' },
+    vibe: { gradient: 'from-rose-600 to-pink-700', border: 'border-rose-600/30', bg: 'bg-rose-600/10', text: 'text-rose-600 dark:text-rose-400', dot: 'bg-rose-400' },
   },
   sunset: {
     aws: { gradient: 'from-red-500 to-rose-500', border: 'border-red-500/30', bg: 'bg-red-500/10', text: 'text-red-600 dark:text-red-400', dot: 'bg-red-400' },
@@ -179,6 +222,8 @@ const colorThemes: Record<ColorTheme, Record<string, { gradient: string; border:
     os: { gradient: 'from-rose-400 to-pink-500', border: 'border-rose-400/30', bg: 'bg-rose-400/10', text: 'text-rose-600 dark:text-rose-400', dot: 'bg-rose-400' },
     net: { gradient: 'from-pink-400 to-rose-500', border: 'border-pink-400/30', bg: 'bg-pink-400/10', text: 'text-pink-600 dark:text-pink-400', dot: 'bg-pink-400' },
     rel: { gradient: 'from-yellow-500 to-amber-500', border: 'border-yellow-500/30', bg: 'bg-yellow-500/10', text: 'text-yellow-600 dark:text-yellow-400', dot: 'bg-yellow-400' },
+    ai: { gradient: 'from-green-500 to-emerald-500', border: 'border-green-500/30', bg: 'bg-green-500/10', text: 'text-green-600 dark:text-green-400', dot: 'bg-green-400' },
+    vibe: { gradient: 'from-fuchsia-500 to-purple-500', border: 'border-fuchsia-500/30', bg: 'bg-fuchsia-500/10', text: 'text-fuchsia-600 dark:text-fuchsia-400', dot: 'bg-fuchsia-400' },
   },
 }
 
@@ -272,7 +317,7 @@ export default function Skills() {
       'bg-fuchsia-400': '#e879f9', 'bg-violet-400': '#a78bfa', 'bg-lime-400': '#a3e635',
       'bg-teal-400': '#2dd4bf', 'bg-amber-400': '#fbbf24', 'bg-sky-400': '#38bdf8',
       'bg-indigo-400': '#818cf8', 'bg-emerald-400': '#34d399', 'bg-rose-400': '#fb7185',
-      'bg-red-400': '#f87171',
+      'bg-red-400': '#f87171', 'bg-pink-400': '#f472b6',
     }
     return colorMap[t.dot] ?? '#60a5fa'
   }
@@ -293,38 +338,34 @@ export default function Skills() {
           <p className="section-subtitle mb-8">
             <span className="inline-flex items-center gap-2">
               <span className="w-1 h-1 rounded-full bg-current" />
-              39 technologies across 7 domains
+              50 technologies across 9 domains
               <span className="w-1 h-1 rounded-full bg-current" />
             </span>
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
-            <span className="text-xs text-gray-500 font-medium uppercase tracking-wider">Filter</span>
-            <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="work-filters" role="group" aria-label="Filter skills">
               {filters.map(f => (
                 <button
                   key={f.key}
                   onClick={() => setActiveFilter(f.key)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 cursor-pointer
-                    ${activeFilter === f.key
-                      ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/25 scale-105'
-                      : 'bg-gray-100 dark:bg-[#21262d] text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-[#30363d] border border-gray-200 dark:border-[#30363d]'
-                    }`}
+                  aria-pressed={activeFilter === f.key}
                 >
-                  <span className="mr-1">{f.icon}</span>
                   {f.label}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="flex items-center justify-center gap-2">
+          <div className="flex items-center gap-2">
             <span className="text-xs text-gray-500 font-medium uppercase tracking-wider mr-1">Theme</span>
             <div className="flex gap-1.5">
               {(['default', 'neon', 'ocean', 'forest', 'sunset'] as ColorTheme[]).map(t => (
                 <button
                   key={t}
                   onClick={() => setColorTheme(t)}
+                  aria-pressed={colorTheme === t}
+                  aria-label={`Use ${t} skill colors`}
                   className={`w-7 h-7 rounded-full transition-all duration-200 cursor-pointer
                     ${colorTheme === t ? 'ring-2 ring-blue-500 ring-offset-2 dark:ring-offset-[#0d1117] scale-110' : 'opacity-60 hover:opacity-100'}
                   `}

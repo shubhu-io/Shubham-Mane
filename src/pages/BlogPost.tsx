@@ -1,9 +1,8 @@
-import { useParams, Link } from 'react-router-dom'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { postMap } from '../data/posts'
 
-export default function BlogPost() {
-  const { slug } = useParams<{ slug: string }>()
+export default function BlogPost({ slug }: { slug?: string }) {
   const post = slug ? postMap[slug] : null
 
   if (!post) {
@@ -14,7 +13,7 @@ export default function BlogPost() {
           <p className="text-gray-500 dark:text-gray-400 mb-6">
             The blog post you're looking for doesn't exist.
           </p>
-          <Link to="/blog" className="btn-primary">
+          <Link href="/blog" className="btn-primary">
             Back to Blog
           </Link>
         </div>
@@ -36,7 +35,7 @@ export default function BlogPost() {
           transition={{ duration: 0.5 }}
         >
           <Link
-            to="/blog"
+            href="/blog"
             className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-blue-600 dark:hover:text-blue-400 mb-6 transition-colors"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

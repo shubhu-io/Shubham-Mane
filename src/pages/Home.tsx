@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { useLayoutEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import Hero from '../components/sections/Hero'
 import About from '../components/sections/About'
 import Skills from '../components/sections/Skills'
@@ -12,16 +13,20 @@ import BlogSection from '../components/sections/BlogSection'
 import Contact from '../components/sections/Contact'
 
 export default function Home() {
+  const location = useLocation()
+
+  useLayoutEffect(() => {
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    }
+  }, [location])
+
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-    >
+    <div className="home-page">
       <Hero />
+      <Projects />
       <About />
       <Skills />
-      <Projects />
       <Experience />
       <Education />
       <GitHubDashboard />
@@ -29,6 +34,6 @@ export default function Home() {
       <TimelineSection />
       <BlogSection />
       <Contact />
-    </motion.div>
+    </div>
   )
 }

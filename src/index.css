@@ -1,108 +1,135 @@
+@import './styles/portfolio.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: #3b82f6 transparent;
+  :root {
+    color-scheme: light;
+    --paper: #f8f7f3;
+    --surface: #fffdfa;
+    --ink: #201f1c;
+    --muted: #615e57;
+    --line: #e0ddd4;
+    --soft: #efede5;
+    --accent: #a63b24;
+    --accent-soft: #f6e8e0;
+    --action: #b63e24;
+    --action-hover: #96311b;
+    --display: 'Manrope', 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
   }
 
-  *::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  *::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  *::-webkit-scrollbar-thumb {
-    background: #3b82f6;
-    border-radius: 3px;
+  :root.dark {
+    color-scheme: dark;
+    --paper: #181715;
+    --surface: #211f1c;
+    --ink: #f5f1e9;
+    --muted: #bcb5a9;
+    --line: #3b3630;
+    --soft: #2a2722;
+    --accent: #ff9b7c;
+    --accent-soft: #3b2922;
+    --action: #b63e24;
+    --action-hover: #96311b;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 86px;
+    scrollbar-color: var(--line) transparent;
   }
 
   body {
-    @apply bg-white dark:bg-[#0d1117] text-gray-900 dark:text-gray-100 transition-colors duration-300;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
   }
 
   ::selection {
-    @apply bg-blue-500/30 text-white;
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
   }
 }
 
 @layer components {
   .glass {
-    @apply bg-white/70 dark:bg-[#161b22]/70 backdrop-blur-xl border border-gray-200/50 dark:border-[#30363d]/50;
+    background: var(--surface);
+    border: 1px solid var(--line);
   }
 
-  .glass-hover {
-    @apply hover:bg-white/90 dark:hover:bg-[#161b22]/90 hover:border-blue-500/30 dark:hover:border-blue-500/30;
+  .glass-hover:hover {
+    border-color: var(--accent);
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500;
+    color: var(--accent);
   }
 
-  .gradient-border {
-    @apply relative;
+  .card, .card-glow {
+    @apply rounded-xl p-4 md:p-6;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: border-color 160ms ease;
   }
 
-  .gradient-border::before {
-    content: '';
-    @apply absolute inset-0 rounded-xl bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 p-[1px];
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+  .card-glow:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
   }
 
-  .card {
-    @apply glass glass-hover rounded-xl p-4 md:p-6 transition-all duration-300;
-  }
-
-  .card-glow {
-    @apply card hover:shadow-lg hover:shadow-blue-500/10 dark:hover:shadow-blue-500/5;
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 46px;
+    padding: 0.65rem 1.15rem;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 0.875rem;
+    font-weight: 650;
+    transition: background-color 160ms ease, border-color 160ms ease;
   }
 
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 active:scale-95;
+    background: var(--action);
+    color: #fff;
   }
+
+  .btn-primary:hover { background: var(--action-hover); }
 
   .btn-secondary {
-    @apply inline-flex items-center gap-2 px-6 py-3 glass glass-hover font-medium rounded-lg transition-all duration-300 active:scale-95;
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink);
   }
 
+  .btn-secondary:hover { background: var(--soft); }
+
   .section-title {
-    @apply text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-bold mb-2;
+    margin-bottom: 0.5rem;
+    font: 800 clamp(2.15rem, 4.3vw, 3.55rem)/1.06 var(--display);
+    letter-spacing: -0.06em;
   }
 
   .section-subtitle {
-    @apply text-gray-600 dark:text-gray-400 mb-8;
+    margin-bottom: 2rem;
+    color: var(--muted);
   }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
+  .text-balance { text-wrap: balance; }
+  .scrollbar-hide { scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
 }
 
-@media (max-width: 640px) {
-  html {
-    scroll-padding-top: 64px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

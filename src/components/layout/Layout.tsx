@@ -1,23 +1,21 @@
+import { useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { AnimatePresence } from 'framer-motion'
 import Navbar from './Navbar'
 import Footer from './Footer'
-import ScrollProgress from '../ui/ScrollProgress'
 import BackToTop from '../ui/BackToTop'
-import ParticleBackground from '../ui/ParticleBackground'
 
 export default function Layout() {
   const location = useLocation()
 
+  useLayoutEffect(() => {
+    if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [location])
+
   return (
-    <div className="relative min-h-screen">
-      <ParticleBackground />
-      <ScrollProgress />
+    <div className="min-h-screen">
       <Navbar />
-      <main className="relative z-10 pt-16">
-        <AnimatePresence mode="wait">
-          <Outlet key={location.pathname} />
-        </AnimatePresence>
+      <main>
+        <Outlet />
       </main>
       <Footer />
       <BackToTop />

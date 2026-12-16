@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://shubhu.io/sitemap.xml
-Host: https://shubhu.io
+Sitemap: https://shubhu-io.github.io/Shubham-Mane/sitemap.xml

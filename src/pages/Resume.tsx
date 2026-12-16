@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion'
+import { BadgeLinks } from '../engineering/Credentials'
+import { courses, credentials, email, phone, phoneHref } from '../engineering/profile'
 
 const fadeIn = {
   initial: { opacity: 0, y: 15 },
@@ -22,7 +24,7 @@ export default function Resume() {
             AWS Cloud Engineer | DevOps Engineer | Cloud Support Engineer | SRE (Entry-Level)
           </p>
           <p className="text-xs text-gray-400">
-            Chhatrapati Sambhaji Nagar (Aurangabad), Maharashtra 431001 | +91 7218306178 | shubhamane10@gmail.com
+            Chhatrapati Sambhaji Nagar (Aurangabad), Maharashtra 431001 | <a href={phoneHref}>{phone}</a> | <a href={'mailto:' + email}>{email}</a>
           </p>
           <p className="text-xs text-blue-600 dark:text-blue-400">
             linkedin.com/in/shubham-mane-dev | github.com/shubhu-io
@@ -48,7 +50,7 @@ export default function Resume() {
         {/* Technical Skills */}
         <motion.div {...fadeIn} transition={{ delay: 0.1 }} className="mb-8">
           <h2 className="text-lg font-bold uppercase tracking-wider mb-3 text-blue-600 dark:text-blue-400 border-b border-gray-200 dark:border-[#30363d] pb-1">
-            Technical Skills
+            Skills
           </h2>
           <div className="space-y-2 text-sm">
             <div>
@@ -78,6 +80,10 @@ export default function Resume() {
             <div>
               <span className="font-semibold">Concepts:</span>{' '}
               <span className="text-gray-700 dark:text-gray-300">Networking Fundamentals, Cloud Computing, Infrastructure as Code (IaC), Problem Solving</span>
+            </div>
+            <div>
+              <span className="font-semibold">Communication:</span>{' '}
+              <span className="text-gray-700 dark:text-gray-300">Technical documentation, explaining project decisions, clarifying requirements and reporting test results</span>
             </div>
             <div>
               <span className="font-semibold">Tools:</span>{' '}
@@ -146,14 +152,13 @@ export default function Resume() {
         {/* Certifications */}
         <motion.div {...fadeIn} transition={{ delay: 0.25 }} className="mb-8">
           <h2 className="text-lg font-bold uppercase tracking-wider mb-3 text-blue-600 dark:text-blue-400 border-b border-gray-200 dark:border-[#30363d] pb-1">
-            Certifications
+            Certifications &amp; training
           </h2>
-          <ul className="text-sm text-gray-700 dark:text-gray-300 space-y-1">
+          <BadgeLinks compact/>
+          <ul className="text-sm text-gray-700 dark:text-gray-300 space-y-1 mt-3">
+            {credentials.map(item => <li key={item.name}>{item.name}</li>)}
             <li>Ubuntu Linux Professional - Canonical</li>
-            <li>DevOps Foundations - LinkedIn Learning</li>
-            <li>Wells Fargo Software Engineering Job Simulation - Forage</li>
-            <li>Using Python to Interact with the Operating System - Google</li>
-            <li>Learning GitHub - LinkedIn Learning</li>
+            {courses.map(name => <li key={name}>{name}</li>)}
           </ul>
         </motion.div>
 

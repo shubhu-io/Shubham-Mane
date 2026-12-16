@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { posts } from '../data/posts'
 
 export default function Blog() {
@@ -34,7 +34,7 @@ export default function Blog() {
               transition={{ duration: 0.4, delay: idx * 0.1 }}
             >
               <Link
-                to={`/blog/${post.slug}`}
+                href={`/blog/${post.slug}`}
                 className="card-glow block group"
               >
                 <div className="flex items-center gap-3 text-sm text-gray-500 mb-2">
